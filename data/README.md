@@ -30,6 +30,28 @@ WARNING: The seed data includes test API keys and passwords that are publicly
 visible in this repository. Do NOT use these credentials in production.
 The seed data is intended for local development only.
 
+## Generated Test Data
+
+Use `tools/data_generator.py` to create reproducible local test datasets:
+
+```bash
+python tools/data_generator.py --output-dir ./test_data --seed 42 --format both
+```
+
+The `--format both` mode writes JSON and CSV outputs. The `--json` and `--csv`
+flags can also be combined as shortcuts for the same behavior:
+
+```bash
+python tools/data_generator.py --output-dir ./test_data --seed 42 --json --csv
+```
+
+Counts such as `--users`, `--orders`, `--trades`, `--ticks`, and `--candles`
+must be non-negative integers. To verify deterministic output locally, run:
+
+```bash
+python tools/validate_data_generator.py
+```
+
 ## Migration Files
 
 Migration files follow the naming convention: `{YYYYMMDDHHMMSS}_{description}.sql`
